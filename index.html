@@ -1,114 +1,143 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minimal Gallery | Интерактивная фотогалерея</title>
+    <!-- Мета-информация и настройки страницы -->
+    <meta charset="UTF-8"> <!-- Кодировка символов (поддержка кириллицы) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптивность для мобильных устройств -->
+    <title>Minimal Gallery | Интерактивная фотогалерея</title> <!-- Заголовок вкладки браузера -->
+    
+    <!-- SEO-оптимизация: описание страницы для поисковых систем -->
     <meta name="description" content="Минималистичная интерактивная фотогалерея с управлением состоянием. Учебный проект по веб-дизайну.">
-    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Подключение внешних CSS-файлов -->
+    <link rel="stylesheet" href="styles.css"> <!-- Основные стили галереи -->
+    
+    <!-- Подключение шрифта Inter с Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Подключение Font Awesome для иконок -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Динамическая иконка сайта (эмодзи камеры) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📸</text></svg>">
-<!-- Прелоадер для загрузки изображений -->
-<style>
-    .preloader {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 40px;
-    }
-    .loader {
-        border: 5px solid #f3f3f3;
-        border-top: 5px solid #222;
-        border-radius: 50%;
-        width: 50px;
-        height: 50px;
-        animation: spin 1s linear infinite;
-        margin-bottom: 20px;
-    }
-    @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-</style>
+    
+    <!-- Встроенные стили для прелоадера (отображается пока загружаются изображения) -->
+    <style>
+        .preloader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        .loader {
+            border: 5px solid #f3f3f3; /* Серый фон круга */
+            border-top: 5px solid #222; /* Черная вращающаяся часть */
+            border-radius: 50%; /* Делаем элемент круглым */
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite; /* Анимация вращения */
+            margin-bottom: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); } /* Начальное положение */
+            100% { transform: rotate(360deg); } /* Конечное положение (полный оборот) */
+        }
+    </style>
 </head>
 <body>
+    <!-- Основной контейнер для центрирования содержимого -->
     <div class="container">
-        <!-- Хедер -->
+        <!-- Шапка сайта -->
         <header class="header">
-            <h1 class="logo">Minimal Gallery</h1>
-            <p class="subtitle">Интерактивная фотогалерея с управлением состоянием</p>
+            <h1 class="logo">Minimal Gallery</h1> <!-- Логотип/название галереи -->
+            <p class="subtitle">Интерактивная фотогалерея с управлением состоянием</p> <!-- Подзаголовок -->
         </header>
 
-        <!-- Панель управления состоянием -->
+        <!-- Панель управления: фильтры и настройки отображения -->
         <section class="control-panel">
             <div class="controls">
-                <button class="btn btn-filter active" data-filter="all">Все</button>
-                <button class="btn btn-filter" data-filter="nature">Природа</button>
-                <button class="btn btn-filter" data-filter="architecture">Архитектура</button>
-                <button class="btn btn-filter" data-filter="abstract">Абстракция</button>
+                <!-- Кнопки фильтрации по категориям -->
+                <button class="btn btn-filter active" data-filter="all">Все</button> <!-- Показать все фото -->
+                <button class="btn btn-filter" data-filter="nature">Природа</button> <!-- Фильтр "Природа" -->
+                <button class="btn btn-filter" data-filter="architecture">Архитектура</button> <!-- Фильтр "Архитектура" -->
+                <button class="btn btn-filter" data-filter="abstract">Абстракция</button> <!-- Фильтр "Абстракция" -->
                 
+                <!-- Кнопки переключения режима отображения -->
                 <div class="view-controls">
                     <button id="gridViewBtn" class="btn btn-view active" title="Сетка">
-                        <i class="fas fa-th"></i>
+                        <i class="fas fa-th"></i> <!-- Иконка сетки -->
                     </button>
                     <button id="listViewBtn" class="btn btn-view" title="Список">
-                        <i class="fas fa-list"></i>
+                        <i class="fas fa-list"></i> <!-- Иконка списка -->
                     </button>
                 </div>
             </div>
+            
+            <!-- Статистика и дополнительное управление -->
             <div class="stats">
+                <!-- Счетчик показанных/всех фотографий -->
                 <p>Показано: <span id="showingCount">12</span> из <span id="totalCount">12</span> фото</p>
+                <!-- Кнопка сброса всех фильтров -->
                 <button class="btn btn-secondary" id="resetBtn">
-                    <i class="fas fa-redo"></i> Сбросить фильтры
+                    <i class="fas fa-redo"></i> Сбросить фильтры <!-- Иконка обновления -->
                 </button>
             </div>
         </section>
 
-        <!-- Основная галерея -->
+        <!-- Основное содержание - контейнер для галереи -->
         <main class="gallery-container">
+            <!-- Галерея - здесь JavaScript вставит карточки с фотографиями -->
             <div class="gallery" id="gallery">
                 <!-- Карточки будут сгенерированы через JavaScript -->
             </div>
+            
+            <!-- Состояние "пусто" - показывается когда нет фотографий по выбранному фильтру -->
             <div class="empty-state" id="emptyState">
-                <i class="fas fa-image"></i>
+                <i class="fas fa-image"></i> <!-- Иконка изображения -->
                 <h3>Ничего не найдено</h3>
                 <p>Попробуйте выбрать другой фильтр</p>
             </div>
         </main>
 
-        <!-- Модальное окно для просмотра фото -->
+        <!-- Модальное окно для просмотра фотографии в увеличенном виде -->
         <div class="modal" id="imageModal">
             <div class="modal-content">
+                <!-- Кнопка закрытия модального окна -->
                 <button class="modal-close" id="modalClose">&times;</button>
+                <!-- Место для увеличенного изображения -->
                 <img class="modal-image" id="modalImage" src="" alt="Увеличенное изображение">
+                <!-- Информация о фотографии в модальном окне -->
                 <div class="modal-info">
-                    <h3 id="modalTitle">Название изображения</h3>
-                    <p id="modalDescription">Описание изображения</p>
-                    <p><strong>Категория:</strong> <span id="modalCategory">Природа</span></p>
-                    <p><strong>Дата:</strong> <span id="modalDate">Сегодня</span></p>
+                    <h3 id="modalTitle">Название изображения</h3> <!-- Название фото -->
+                    <p id="modalDescription">Описание изображения</p> <!-- Описание фото -->
+                    <p><strong>Категория:</strong> <span id="modalCategory">Природа</span></p> <!-- Категория фото -->
+                    <p><strong>Дата:</strong> <span id="modalDate">Сегодня</span></p> <!-- Дата добавления -->
                 </div>
             </div>
         </div>
 
-        <!-- Футер -->
+        <!-- Подвал сайта -->
         <footer class="footer">
+            <!-- Информация о проекте -->
             <p>Учебный проект по веб-дизайну. <span id="currentYear">2024</span></p>
             <p>Студент: Дария Бутенко | Группа: 5-МВ-4</p>
+            
+            <!-- Ссылки на контакты -->
             <p class="footer-links">
                 <a href="https://github.com/DariaButenko14" target="_blank">
-                    <i class="fab fa-github"></i> GitHub
+                    <i class="fab fa-github"></i> GitHub <!-- Иконка GitHub -->
                 </a> | 
                 <a href="mailto:dmlarionova@gmail.com">
-                    <i class="fas fa-envelope"></i> Email
+                    <i class="fas fa-envelope"></i> Email <!-- Иконка почты -->
                 </a>
             </p>
         </footer>
     </div>
 
+    <!-- Подключение основного JavaScript-файла -->
     <script src="script.js"></script>
 </body>
 </html>
