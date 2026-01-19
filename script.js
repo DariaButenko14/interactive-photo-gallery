@@ -8,7 +8,7 @@ const state = {
 
 // Unsplash API ключ (публичный, для демо)
 // ВАЖНО: Замените на свой реальный ключ от Unsplash для работоспособности API
-const UNSPLASH_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
+const UNSPLASH_ACCESS_KEY = 'N1qxJZsvs2fQfC9S5s4C29HfmfuWPhFOMTqGdGmTQj0';
 
 // Коллекции Unsplash по категориям (ID коллекций с Unsplash)
 const UNSPLASH_COLLECTIONS = {
