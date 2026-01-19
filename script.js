@@ -18,27 +18,157 @@ const UNSPLASH_COLLECTIONS = {
 };
 
 // Демо-данные (используются если API не работает или нет ключа)
+// Демо-данные (используются если API не работает или нет ключа)
 const DEMO_IMAGES = {
     nature: [
         {
-            id: 'nature1', // Уникальный идентификатор изображения
-            title: 'Горный пейзаж', // Заголовок изображения
-            description: 'Снежные вершины гор на закате. Природа в своем величии.', // Описание
-            category: 'nature', // Категория изображения
-            date: '2024-03-15', // Дата добавления (формат YYYY-MM-DD)
+            id: 'nature1',
+            title: 'Горный пейзаж',
+            description: 'Снежные вершины гор на закате. Природа в своем величии.',
+            category: 'nature',
+            date: '2024-03-15',
             urls: {
-                regular: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&fit=crop', // URL большого изображения
-                small: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&fit=crop' // URL миниатюры
+                regular: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&fit=crop'
             },
-            user: { name: 'John Doe' } // Информация об авторе
+            user: { name: 'John Doe' }
         },
-        // ... остальные изображения природы
+        {
+            id: 'nature2',
+            title: 'Лесная тропа',
+            description: 'Тропинка, ведущая вглубь соснового леса.',
+            category: 'nature',
+            date: '2024-03-08',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&fit=crop'
+            },
+            user: { name: 'Jane Smith' }
+        },
+        {
+            id: 'nature3',
+            title: 'Озеро в горах',
+            description: 'Кристально чистая вода горного озера.',
+            category: 'nature',
+            date: '2024-03-01',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=400&fit=crop'
+            },
+            user: { name: 'Mike Johnson' }
+        },
+        {
+            id: 'nature4',
+            title: 'Водопад',
+            description: 'Мощный водопад в тропическом лесу.',
+            category: 'nature',
+            date: '2024-02-20',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1512273222628-4daea6e55abb?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1512273222628-4daea6e55abb?w=400&fit=crop'
+            },
+            user: { name: 'Anna Wilson' }
+        }
     ],
     architecture: [
-        // ... изображения архитектуры
+        {
+            id: 'arch1',
+            title: 'Современная архитектура',
+            description: 'Стеклянный небоскреб в деловом районе города.',
+            category: 'architecture',
+            date: '2024-03-10',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1487956382158-bb926046304a?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1487956382158-bb926046304a?w=400&fit=crop'
+            },
+            user: { name: 'Robert Brown' }
+        },
+        {
+            id: 'arch2',
+            title: 'Старинный мост',
+            description: 'Каменный мост через реку, построенный в XIX веке.',
+            category: 'architecture',
+            date: '2024-03-05',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1500316124030-4cffa46f10f0?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1500316124030-4cffa46f10f0?w=400&fit=crop'
+            },
+            user: { name: 'Emily Davis' }
+        },
+        {
+            id: 'arch3',
+            title: 'Модерн библиотека',
+            description: 'Современная библиотека с открытым пространством.',
+            category: 'architecture',
+            date: '2024-02-28',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400&fit=crop'
+            },
+            user: { name: 'Thomas Miller' }
+        },
+        {
+            id: 'arch4',
+            title: 'Оперный театр',
+            description: 'Знаменитое архитектурное сооружение с уникальной крышей.',
+            category: 'architecture',
+            date: '2024-02-18',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1547821066-9e5c9c8b0c6d?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1547821066-9e5c9c8b0c6d?w=400&fit=crop'
+            },
+            user: { name: 'Sarah Taylor' }
+        }
     ],
     abstract: [
-        // ... абстрактные изображения
+        {
+            id: 'abs1',
+            title: 'Абстрактная композиция',
+            description: 'Геометрические формы и градиентные переходы.',
+            category: 'abstract',
+            date: '2024-03-12',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1550684376-efcbd6e3f031?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1550684376-efcbd6e3f031?w=400&fit=crop'
+            },
+            user: { name: 'David Wilson' }
+        },
+        {
+            id: 'abs2',
+            title: 'Цифровой арт',
+            description: 'Футуристическая абстракция с элементами кода.',
+            category: 'abstract',
+            date: '2024-03-14',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&fit=crop'
+            },
+            user: { name: 'Lisa Anderson' }
+        },
+        {
+            id: 'abs3',
+            title: 'Цветовые волны',
+            description: 'Плавные переходы цветов в абстрактной манере.',
+            category: 'abstract',
+            date: '2024-02-25',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1543857778-c4a1a569e1d8?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1543857778-c4a1a569e1d8?w=400&fit=crop'
+            },
+            user: { name: 'James Martin' }
+        },
+        {
+            id: 'abs4',
+            title: 'Техно-арт',
+            description: 'Абстракция, вдохновленная технологиями будущего.',
+            category: 'abstract',
+            date: '2024-02-15',
+            urls: {
+                regular: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&fit=crop',
+                small: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&fit=crop'
+            },
+            user: { name: 'Karen Lee' }
+        }
     ]
 };
 
